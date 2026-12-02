@@ -1371,6 +1371,19 @@ a[href*="threebestrated.ca/cell-phone-repair-in-niagara-falls-on"] > img {
 #gbp-loading[hidden]{display:none!important}
 @media(max-width:600px){#gbp-loading{min-height:259px}}
 </style>
+<style id="wa-desktop-testimonial-stability">
+/* Match initial card geometry to enhanced carousel; reserve pagination space. */
+@media (min-width:851px){
+ #business-testimonial-slider{min-height:467px;box-sizing:border-box}
+ #business-testimonial-slider:not(.slick-initialized){gap:0;align-items:flex-start;padding:3px 0 8px;scrollbar-width:thin}
+ #business-testimonial-slider:not(.slick-initialized)>.bt-slide{flex:0 0 33.333333%;padding:0 10px!important}
+ #business-testimonial-slider .slick-list{min-height:421px;box-sizing:border-box}
+ #business-testimonial-slider ul.slick-dots{margin:18px 0 0!important;min-height:28px;box-sizing:border-box}
+}
+@media (min-width:851px) and (max-width:949px){
+ #business-testimonial-slider:not(.slick-initialized)>.bt-slide{flex-basis:50%}
+}
+</style>
 </head>
 <body>
 
@@ -1448,7 +1461,7 @@ a[href*="threebestrated.ca/cell-phone-repair-in-niagara-falls-on"] > img {
     Book a Repair
    </a>
 <div id="homepage-award" style="margin:32px auto 0; max-width:900px; background:transparent; text-align:center;">
-<a href="https://threebestrated.ca/cell-phone-repair-in-niagara-falls-on" target="_blank" rel="noopener" style="display:inline-block; border:0; background:transparent;"><img src="assets/threebestrated-2026-dark-gold-award.svg" alt="ThreeBestRated 2026 Best Cell Phone Repair Niagara Falls — dark-background gold award badge" width="350" height="350" style="display:block;width:350px;max-width:100%;height:auto;margin:0 auto" decoding="async" onerror="this.onerror=null;this.src='assets/threebestrated-2026-dark-gold-award.png'"></a>
+<a href="https://threebestrated.ca/cell-phone-repair-in-niagara-falls-on" target="_blank" rel="noopener" style="display:inline-block; border:0; background:transparent;"><img src="assets/threebestrated-2026-dark-gold-award.svg" fetchpriority="high" alt="ThreeBestRated 2026 Best Cell Phone Repair Niagara Falls — dark-background gold award badge" width="350" height="350" style="display:block;width:350px;max-width:100%;height:auto;margin:0 auto" decoding="async" onerror="this.onerror=null;this.src='assets/threebestrated-2026-dark-gold-award.png'"></a>
 <p style="font-size:20px; color:#fff; margin:16px auto 0; max-width:700px; line-height:1.5;">Proudly recognized among Niagara Falls’ Top 3 Cell Phone Repair Shops by ThreeBestRated®.</p>
 </div>
 </div>
@@ -2230,6 +2243,14 @@ if(window.jQuery) jQuery(function($){
   const slider = $('#business-testimonial-slider');
   if (!slider.length || typeof slider.slick !== 'function') return;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Keep hidden slide summaries out of keyboard navigation after Slick updates.
+  function syncTestimonialFocus(){
+    slider.find('.slick-slide summary').each(function(){
+      if(this.closest('.slick-slide').getAttribute('aria-hidden')==='true') this.setAttribute('tabindex','-1');
+      else this.removeAttribute('tabindex');
+    });
+  }
+  slider.on('init reInit afterChange setPosition',function(){requestAnimationFrame(syncTestimonialFocus);});
   slider.slick({
     slidesToShow:3,slidesToScroll:3,infinite:true,arrows:false,dots:true,
     autoplay:!motion.matches,autoplaySpeed:6500,speed:600,
@@ -2295,7 +2316,7 @@ if(window.jQuery) jQuery(function($){
    img.addEventListener('error',()=>{img.remove();avatar.textContent=name.trim().charAt(0).toUpperCase()||'G';});avatar.append(img);
   }else avatar.textContent=name.trim().charAt(0).toUpperCase()||'G';}catch(e){avatar.textContent=name.trim().charAt(0).toUpperCase()||'G';}}
   else avatar.textContent=name.trim().charAt(0).toUpperCase()||'G';
-  const mark=el('span','gbp-small-google');mark.innerHTML=googleG;mark.setAttribute('aria-label','Google');wrap.append(avatar,mark);
+  const mark=el('span','gbp-small-google');mark.innerHTML=googleG;mark.setAttribute('role','img');mark.setAttribute('aria-label','Google');wrap.append(avatar,mark);
   const person=el('div','gbp-person'),nameLine=el('div','gbp-person-name');nameLine.append(el('strong','',name));
   person.append(nameLine);
   const date=el('time','',ago(r.date));if(r.date)date.dateTime=r.date;person.append(date);
