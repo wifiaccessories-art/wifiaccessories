@@ -8,6 +8,8 @@
 <meta name="description" content="WiFi Accessories in Niagara Falls offers cell phone, tablet, laptop, computer and gaming console repairs. Explore our services and book a repair online.">
 <meta content="phone repair Niagara Falls, tech repair, tablet repair, data recovery, accessories" name="keywords"/>
 <link rel="canonical" href="https://wifiaccessories.ca/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link as="style" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="preload"/>
 <meta charset="utf-8"/>
 
@@ -1404,6 +1406,26 @@ a[href*="threebestrated.ca/cell-phone-repair-in-niagara-falls-on"] > img {
 @media(max-width:850px){#business-testimonial-slider .bt-card{min-height:0!important}}
 @media(max-width:599px){#business-testimonial-slider .wa-native-track>.bt-slide{flex-basis:100%;width:100%}#business-testimonial-slider .wa-native-dot:nth-child(n){display:block}#business-testimonial-slider .bt-card{min-height:390px!important}#business-testimonial-slider>.wa-native-dots{gap:4px 2px;margin-top:16px!important;min-height:22px}#business-testimonial-slider .wa-native-dot{width:20px;height:20px;flex-basis:20px}#business-testimonial-slider .wa-native-dot::before{font-size:11px;line-height:20px}}
 </style>
+<style id="wa-native-dot-alignment">
+/* Override legacy pre-Slick fallback rules only on the two native sliders. */
+#business-testimonial-slider:not(.slick-initialized),#partnershipSlider:not(.slick-initialized){display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important;overflow:visible!important;scroll-snap-type:none!important}
+#business-testimonial-slider:not(.slick-initialized)>.wa-native-track,#partnershipSlider:not(.slick-initialized)>.wa-native-track{flex:0 0 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;align-self:stretch!important}
+#business-testimonial-slider:not(.slick-initialized)>.wa-native-dots,#partnershipSlider:not(.slick-initialized)>.wa-native-dots{position:static!important;display:flex!important;flex:0 0 auto!important;flex-direction:row!important;flex-wrap:nowrap!important;width:100%!important;max-width:100%!important;min-width:0!important;justify-content:center!important;align-items:center!important;gap:8px!important;margin:18px 0 0!important;padding:0!important;transform:none!important;align-self:stretch!important}
+#business-testimonial-slider .wa-native-dot,#partnershipSlider .wa-native-dot{display:grid!important;place-items:center!important;flex:0 0 28px!important;width:28px!important;height:28px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;float:none!important;transform:none!important;position:relative!important}
+#business-testimonial-slider .wa-native-dot[hidden],#partnershipSlider .wa-native-dot[hidden]{display:none!important}
+#business-testimonial-slider .wa-native-dot::before,#partnershipSlider .wa-native-dot::before{content:''!important;width:8px;height:8px;border-radius:50%;background:#ffb566;display:block;opacity:.4}
+#partnershipSlider .wa-native-dot::before{background:#fff;opacity:.65}
+#business-testimonial-slider .wa-native-dot[aria-current=true]::before,#partnershipSlider .wa-native-dot[aria-current=true]::before{opacity:1}
+@media(max-width:599px){#business-testimonial-slider:not(.slick-initialized)>.wa-native-dots{gap:2px!important}#business-testimonial-slider .wa-native-dot{flex-basis:22px!important;width:22px!important;height:28px!important}}
+</style>
+<style id="wa-mobile-accessibility-final">
+/* Keep visible dots unchanged; increase their actual hit areas. */
+#google-reviews-section .gbp-dots{height:28px!important;min-height:28px!important;gap:3px!important}
+#google-reviews-section .gbp-dot,#google-reviews-section .gbp-dot[aria-current="true"]{width:28px!important;min-width:28px!important;height:28px!important;flex:0 0 28px!important}
+#google-reviews-section .gbp-dot::after{left:50%;top:50%;translate:-50% -50%}
+#google-reviews-section .gbp-dot[hidden],#google-reviews-section .gbp-dots[hidden]{display:none!important}
+@media(max-width:599px){#business-testimonial-slider .wa-native-dot{flex-basis:24px!important;width:24px!important;height:28px!important}#business-testimonial-slider:not(.slick-initialized)>.wa-native-dots{flex-wrap:wrap!important;gap:2px!important}}
+</style>
 </head>
 <body>
 
@@ -2314,11 +2336,12 @@ document.addEventListener('click', function(event) {
  // Keep five REAL button nodes mounted. Replacing focused buttons during a
  // dot click caused focus/scroll anchoring jumps in the page.
  const dotNodes=[];
- function drawDots(){
-  const step=visibleCount(),pages=Math.ceil(cards.length/step);
+ function drawDots(measuredStep){
+  const step=measuredStep||visibleCount(),pages=Math.ceil(cards.length/step);
   if(pages<=1){dots.hidden=true;return;}
   dots.hidden=false;
-  const active=Math.min(pages-1,(index===maxIndex()&&maxIndex()%step!==0)
+  const last=Math.max(0,cards.length-step);
+  const active=Math.min(pages-1,(index===last&&last%step!==0)
    ?pages-1:Math.floor(index/step));
   const first=Math.max(0,Math.min(active-2,Math.max(0,pages-5)));
   while(dotNodes.length<Math.min(5,pages)){
@@ -2354,13 +2377,16 @@ document.addEventListener('click', function(event) {
 
  function renderPosition(){
   if(!cards.length)return;
-  index=Math.min(Math.max(index,0),maxIndex());
   const gap=parseFloat(getComputedStyle(track).columnGap)||0;
-  const distance=index*(cards[0].getBoundingClientRect().width+gap);
+  const cardWidth=cards[0].getBoundingClientRect().width;
+  const step=Math.max(1,Math.min(cards.length,Math.round((viewport.clientWidth+gap)/(cardWidth+gap))||1));
+  const last=Math.max(0,cards.length-step);
+  index=Math.min(Math.max(index,0),last);
+  const distance=index*(cardWidth+gap);
   track.style.transform='translate3d('+(-distance)+'px,0,0)';
   prev.disabled=index===0;
-  next.disabled=index>=maxIndex()&&!moreToken;
-  drawDots();
+  next.disabled=index>=last&&!moreToken;
+  drawDots(step);
  }
  async function requestPage(token){
   // GitHub Pages needs a secure remote Worker; retain the local backend for 8099 testing.
@@ -2408,7 +2434,7 @@ document.addEventListener('click', function(event) {
     cards=Array.from(track.children);
     moreToken=(typeof data.nextPageToken==='string'&&data.nextPageToken)?data.nextPageToken:'';
     if(moreToken&&seenTokens.has(moreToken))moreToken='';
-    renderPosition();
+    if(!carousel.hidden)renderPosition();
     pagesVisited++;
     if(newCards||!moreToken)break;
     // Prevent unbounded network loops on unusual API responses; if necessary
@@ -2440,7 +2466,8 @@ document.addEventListener('click', function(event) {
  track.addEventListener('pointerdown',()=>pause(12000));
  section.addEventListener('mouseenter',()=>pause(6000));
  section.addEventListener('focusin',()=>pause(12000));
- window.addEventListener('resize',()=>requestAnimationFrame(renderPosition));
+ let resizeFrame=0;
+ window.addEventListener('resize',()=>{if(resizeFrame)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;renderPosition();});});
  function autoplay(){if(reducedMotion.matches)return;
   timer=setInterval(()=>{if(document.hidden||Date.now()<holdUntil||!cards.length)return;
    if(index<maxIndex()||moreToken)move(1);
