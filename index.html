@@ -2,6 +2,7 @@
 
 <html lang="en">
 <head>
+<style>header .wa-brand-title{font-weight:700;margin-block:0.67em}header .wa-brand-tagline{font-weight:700;margin-block:0.83em}</style>
 <!-- WA_EXACT_BADGES_FROM_SCREENSHOTS_20261111_FIX -->
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -115,12 +116,12 @@
       height: auto;
       margin-bottom: 10px;
     }
-    header h1 {
+    header .wa-brand-title {
       color: #0f1c2d;
       font-size: 36px;
       margin-bottom: 10px;
     }
-    header h2 {
+    header .wa-brand-tagline {
       color: #f28c28;
       font-size: 18px;
       font-weight: 400;
@@ -856,9 +857,9 @@ nav[data-nav="aboutus"] .dropdown-content.show{display:block !important}
 
 /* Tagline one-line + spacing */
 @media (max-width: 768px){
-  header h2{ white-space: nowrap !important; font-size: clamp(16px, 5vw, 22px) !important; line-height:1.2 !important; }
+  header .wa-brand-tagline{ white-space: nowrap !important; font-size: clamp(16px, 5vw, 22px) !important; line-height:1.2 !important; }
 }
-header h2{ margin-bottom: 12px !important; }
+header .wa-brand-tagline{ margin-bottom: 12px !important; }
 </style>
 <style id="nav-zfix">nav[data-nav="aboutus"] .dropdown-content{z-index:10000 !important}</style>
 
@@ -920,7 +921,7 @@ header h2{ margin-bottom: 12px !important; }
 </style>
 <style id="tagline-one-line-fix">
 @media (max-width: 768px){
-  header h2{
+  header .wa-brand-tagline{
     white-space: nowrap !important;
     font-size: clamp(16px, 5vw, 22px) !important;
     line-height: 1.2 !important;
@@ -938,7 +939,7 @@ header {
   margin: 0 auto !important;
   padding: 0 10px !important;
 }
-header h2 {
+header .wa-brand-tagline {
   display: inline-block !important;
 }
 </style>
@@ -1430,6 +1431,101 @@ a[href*="threebestrated.ca/cell-phone-repair-in-niagara-falls-on"] > img {
 <style id="wa-hide-google-review-arrows">
 #google-reviews-section .gbp-arrow { display: none !important; }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://wifiaccessories.ca/#business",
+      "name": "WiFi Accessories",
+      "url": "https://wifiaccessories.ca/",
+      "telephone": "+1-647-972-3290",
+      "logo": "https://wifiaccessories.ca/wifi-accessories-logo.jpg",
+      "image": "https://wifiaccessories.ca/wifi-accessories-logo.jpg",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "7853 Butternut Blvd",
+        "addressLocality": "Niagara Falls",
+        "addressRegion": "ON",
+        "postalCode": "L2H 0N3",
+        "addressCountry": "CA"
+      },
+      "areaServed": [
+        {
+          "@type": "Place",
+          "name": "Pelham, Ontario, Canada"
+        },
+        {
+          "@type": "Place",
+          "name": "Grimsby, Ontario, Canada"
+        },
+        {
+          "@type": "Place",
+          "name": "Thorold, Ontario, Canada"
+        },
+        {
+          "@type": "Place",
+          "name": "Welland, Ontario, Canada"
+        },
+        {
+          "@type": "Place",
+          "name": "Fort Erie, Ontario, Canada"
+        },
+        {
+          "@type": "Place",
+          "name": "Niagara Falls, Ontario, Canada"
+        },
+        {
+          "@type": "Place",
+          "name": "Port Colborne, Ontario, Canada"
+        },
+        {
+          "@type": "Place",
+          "name": "St. Catharines, Ontario, Canada"
+        },
+        {
+          "@type": "Place",
+          "name": "Fonthill, Ontario, Canada"
+        },
+        {
+          "@type": "Place",
+          "name": "Niagara-on-the-Lake, Ontario, Canada"
+        },
+        {
+          "@type": "Place",
+          "name": "Dunnville, Ontario, Canada"
+        }
+      ],
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "07:00",
+        "closes": "22:00"
+      },
+      "description": "Device repair and IT services in Niagara Falls and the surrounding Niagara Region. Mobile repair service is available."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://wifiaccessories.ca/#website",
+      "url": "https://wifiaccessories.ca/",
+      "name": "WiFi Accessories",
+      "publisher": {
+        "@id": "https://wifiaccessories.ca/#business"
+      },
+      "inLanguage": "en-CA"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -1493,16 +1589,14 @@ a[href*="threebestrated.ca/cell-phone-repair-in-niagara-falls-on"] > img {
 
 <header>
 <img alt="WiFi Accessories Logo" src="wifi-accessories-logo.jpg" style="width: 220px; max-width: 80%; height: auto; margin-bottom: 10px; background-color: #fff; padding: 5px; border-radius: 8px" width="152" height="141" fetchpriority="high" />
-<h1 style="color: #0f1c2d; font-size: 36px; margin-bottom: 10px;" id="page-title">WiFi Accessories</h1>
-<h2>
+<div class="wa-brand-title" style="color: #0f1c2d; font-size: 36px; margin-bottom: 10px;" id="page-title">WiFi Accessories</div>
+<div class="wa-brand-tagline">
     Repair, Network, Upgrade - All in One Place
-   </h2>
+   </div>
 </header>
 <div class="hero" style="text-align: center; padding: 60px 20px; background: #0f1c2d;">
-<h1 style="color: #f28c28; font-size: 38px; margin-bottom: 20px;">
-    Fast, Certified Mobile Repairs
-   </h1>
-<p style="font-size: 20px; max-width: 700px; margin: 0 auto 25px;">Same-day Repairs — In-Store or at Your Location! Serving the Niagara Region with certified mobile repair services.</p>
+<h1 style="color: #f28c28; font-size: 38px; margin-bottom: 20px;">Cell Phone &amp; Computer Repair in Niagara Falls</h1>
+<p style="font-size: 20px; max-width: 700px; margin: 0 auto 25px;">Phone, computer, tablet and gaming console repairs in Niagara Falls. Contact us to arrange a repair at our business location or ask about mobile service in the Niagara Region.</p>
 <a class="hero-btn" href="https://wifiaccessories.ca/booking.html" style="display: inline-block; padding: 12px 24px; background-color: #f28c28; color: #fff; text-decoration: none; font-weight: bold; border-radius: 6px;">
     Book a Repair
    </a>
@@ -1511,7 +1605,7 @@ a[href*="threebestrated.ca/cell-phone-repair-in-niagara-falls-on"] > img {
 <p style="font-size:20px; color:#fff; margin:16px auto 0; max-width:700px; line-height:1.5;">Proudly recognized among Niagara Falls’ Top 3 Cell Phone Repair Shops by ThreeBestRated®.</p>
 </div>
 </div>
-<section class="services" style="background-color: #0f1c2d; padding: 40px 10px;"><div style="max-width: 1200px; margin: 0 auto;"><h2 style="text-align:center; color:#f28c28; font-size:28px; margin-bottom:30px;">Device Repair Services</h2><div class="service-grid"><div class="service" style="min-width: 300px; flex: 0 0 auto; scroll-snap-align: start; background-color: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; text-align: center;"><a href="https://wifiaccessories.ca/phone-repair.html" style="text-decoration: none; color: inherit;"><img src="assets/optimized/phone-repair.webp" onerror="this.onerror=null;this.src='phone-repair.jpg';" style="width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;" width="558" height="618" loading="lazy" decoding="async" alt="Phone repair" /><h4>📞 Phone Repair</h4><p style="font-size: 14px; color: #444; text-align: justify; line-height: 1.6; max-height: 240px; overflow-y: auto; padding-right: 10px;">Specialized repairs for screens, batteries, and more.</p></a></div>
+<section class="services" style="background-color: #0f1c2d; padding: 40px 10px;"><div style="max-width: 1200px; margin: 0 auto;"><h2 style="text-align:center; color:#f28c28; font-size:28px; margin-bottom:30px;">Device Repair Services</h2><div class="service-grid"><div class="service" style="min-width: 300px; flex: 0 0 auto; scroll-snap-align: start; background-color: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; text-align: center;"><a href="https://wifiaccessories.ca/phone-repair.html" style="text-decoration: none; color: inherit;"><img src="assets/optimized/phone-repair.webp" onerror="this.onerror=null;this.src='phone-repair.jpg';" style="width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;" width="558" height="618" loading="lazy" decoding="async" alt="Phone repair" /><h4>📞 Phone Repair</h4><p style="font-size: 14px; color: #444; text-align: justify; line-height: 1.6; max-height: 240px; overflow-y: auto; padding-right: 10px;">iPhone, Samsung Galaxy and Google Pixel screen, battery and charging repairs.</p></a></div>
 <div class="service" style="min-width: 300px; flex: 0 0 auto; scroll-snap-align: start; background-color: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; text-align: center;">
 <a href="https://wifiaccessories.ca/tablet-repair.html" style="text-decoration: none; color: inherit;">
 <img src="assets/optimized/tablet-repair.webp" onerror="this.onerror=null;this.src='tablet-repair.jpg';" style="width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;" width="1024" height="398" loading="lazy" decoding="async" alt="Tablet repair" />
@@ -1532,7 +1626,7 @@ a[href*="threebestrated.ca/cell-phone-repair-in-niagara-falls-on"] > img {
 <p style="font-size: 14px; color: #444; text-align: justify; line-height: 1.6;">Comprehensive repair services for all desktop brands and issues.</p>
 </a>
 </div>
-<div class="service" style="min-width: 300px; flex: 0 0 auto; scroll-snap-align: start; background-color: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; text-align: center;"><a href="https://wifiaccessories.ca/data-recovery.html" style="text-decoration: none; color: inherit;"><img src="assets/optimized/data-recovery.webp" onerror="this.onerror=null;this.src='data-recovery.jpg';" style="width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;" width="1024" height="397" loading="lazy" decoding="async" alt="Data recovery" /><h4>🔓 Data Recovery &amp; Unlocking</h4><p style="font-size: 14px; color: #444; text-align: justify; line-height: 1.6; max-height: 240px; overflow-y: auto; padding-right: 10px;">Recover lost data and unlock devices safely.</p></a></div><div class="service" style="min-width: 300px; flex: 0 0 auto; scroll-snap-align: start; background-color: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; text-align: center;"><a href="https://wifiaccessories.ca/smart-accessories.html" style="text-decoration: none; color: inherit;"><img src="assets/optimized/accessories.webp" onerror="this.onerror=null;this.src='accessories.jpg';" style="width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;" width="614" height="683" loading="lazy" decoding="async" alt="Accessories" /><h4>🧩 Smart Accessories</h4><p style="font-size: 14px; color: #444; text-align: justify; line-height: 1.6; max-height: 240px; overflow-y: auto; padding-right: 10px;">Screen protectors, cases, smartwatches, and more.</p></a></div><div class="service" style="min-width: 300px; flex: 0 0 auto; scroll-snap-align: start; background-color: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; text-align: center;"><a href="https://wifiaccessories.ca/gaming-consoles-repair.html" style="text-decoration: none; color: inherit;"><img src="assets/optimized/console-repair.webp" onerror="this.onerror=null;this.src='console-repair.jpg';" style="width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;" width="1024" height="384" loading="lazy" decoding="async" alt="Console repair" /><h4>🎮 Gaming Consoles Repair</h4><p style="font-size: 14px; color: #444; text-align: justify; line-height: 1.6; max-height: 240px; overflow-y: auto; padding-right: 10px;">Fix issues with Xbox, PlayStation, and more.</p></a></div><div class="service" style="min-width: 300px; flex: 0 0 auto; scroll-snap-align: start; background-color: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; text-align: center;"><a href="https://wifiaccessories.ca/smartwatch-repair.html" style="text-decoration: none; color: inherit;"><img src="assets/optimized/smartwatch.webp" onerror="this.onerror=null;this.src='smartwatch.jpg';" style="width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;" width="1024" height="391" loading="lazy" decoding="async" alt="Smartwatch" /><h4>⌚ Smartwatch Repairs</h4><p style="font-size: 14px; color: #444; text-align: justify; line-height: 1.6; max-height: 240px; overflow-y: auto; padding-right: 10px;">Repairs for Apple Watch, Galaxy Watch, and others.</p></a></div>
+<div class="service" style="min-width: 300px; flex: 0 0 auto; scroll-snap-align: start; background-color: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; text-align: center;"><a href="https://wifiaccessories.ca/data-recovery.html" style="text-decoration: none; color: inherit;"><img src="assets/optimized/data-recovery.webp" onerror="this.onerror=null;this.src='data-recovery.jpg';" style="width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;" width="1024" height="397" loading="lazy" decoding="async" alt="Data recovery" /><h4>🔓 Data Recovery &amp; Unlocking</h4><p style="font-size: 14px; color: #444; text-align: justify; line-height: 1.6; max-height: 240px; overflow-y: auto; padding-right: 10px;">Recover lost data and unlock devices safely.</p></a></div><div class="service" style="min-width: 300px; flex: 0 0 auto; scroll-snap-align: start; background-color: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; text-align: center;"><a href="https://wifiaccessories.ca/smart-accessories.html" style="text-decoration: none; color: inherit;"><img src="assets/optimized/accessories.webp" onerror="this.onerror=null;this.src='accessories.jpg';" style="width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;" width="614" height="683" loading="lazy" decoding="async" alt="Accessories" /><h4>🧩 Smart Accessories</h4><p style="font-size: 14px; color: #444; text-align: justify; line-height: 1.6; max-height: 240px; overflow-y: auto; padding-right: 10px;">Screen protectors, cases, smartwatches, and more.</p></a></div><div class="service" style="min-width: 300px; flex: 0 0 auto; scroll-snap-align: start; background-color: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; text-align: center;"><a href="https://wifiaccessories.ca/gaming-consoles-repair.html" style="text-decoration: none; color: inherit;"><img src="assets/optimized/console-repair.webp" onerror="this.onerror=null;this.src='console-repair.jpg';" style="width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;" width="1024" height="384" loading="lazy" decoding="async" alt="Console repair" /><h4>🎮 Gaming Consoles Repair</h4><p style="font-size: 14px; color: #444; text-align: justify; line-height: 1.6; max-height: 240px; overflow-y: auto; padding-right: 10px;">PS5, Xbox, Nintendo Switch and controller repair diagnostics.</p></a></div><div class="service" style="min-width: 300px; flex: 0 0 auto; scroll-snap-align: start; background-color: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; text-align: center;"><a href="https://wifiaccessories.ca/smartwatch-repair.html" style="text-decoration: none; color: inherit;"><img src="assets/optimized/smartwatch.webp" onerror="this.onerror=null;this.src='smartwatch.jpg';" style="width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;" width="1024" height="391" loading="lazy" decoding="async" alt="Smartwatch" /><h4>⌚ Smartwatch Repairs</h4><p style="font-size: 14px; color: #444; text-align: justify; line-height: 1.6; max-height: 240px; overflow-y: auto; padding-right: 10px;">Repairs for Apple Watch, Galaxy Watch, and others.</p></a></div>
 <div class="service" style="min-width: 300px; flex: 0 0 auto; scroll-snap-align: start; background-color: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; text-align: center;">
 <a href="https://wifiaccessories.ca/smart-glasses-repair.html" style="text-decoration: none; color: inherit;">
 <img src="assets/optimized/smart-glasses.webp" onerror="this.onerror=null;this.src='smart-glasses.jpg';" style="width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;" width="1520" height="900" loading="lazy" decoding="async" alt="Smart glasses" />
