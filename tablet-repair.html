@@ -751,13 +751,12 @@
   color: #0f1c2d !important;
 }
 </style>
-<script defer="" src="https://apps.elfsight.com/p/platform.js">
-</script>
+
 <style>
 .dropdown-content.show {
   display: block !important;
 }
-</style><link href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" rel="stylesheet"/><style>
+</style><style>
 .slick-dots li button:before {
     color: white !important;
     opacity: 1;
@@ -1160,7 +1159,8 @@ nav[data-nav="aboutus"] .dropdown-content a.active {
 <script>
   window.addEventListener('load', function () {
     setTimeout(function () {
-      document.getElementById('promo-popup').style.display = 'block';
+      var popup = document.getElementById('promo-popup');
+      if (popup) popup.style.display = 'block';
     }, 2000);
   });
 </script>
